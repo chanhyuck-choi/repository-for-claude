@@ -42,6 +42,8 @@
 .tm-dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--cds-gap-md);margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-body)}
 .tm-dl dt{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding-top:2px}
 .tm-dl dd{margin:0;overflow-wrap:anywhere}
+.tm-est{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums;margin-top:2px}
+.tm-est b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
 .tm-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-md) 0 0}
 .tm-tag{display:inline-block;font-size:var(--cds-font-size-caption);padding:2px 10px;border-radius:99px;border:1px solid var(--color-border-line);margin-top:var(--cds-gap-sm)}
 .tm-ex{margin:var(--cds-gap-sm) 0 0;padding:0;list-style:none;font-size:var(--cds-font-size-body)}
@@ -449,15 +451,26 @@ dash.draw('dayDiet',el=>{
   if(!r||!meals.some(([,f])=>(r[f]||'').trim())&&num(r.kcal)==null){
     el.replaceChildren(mk('p','이 날 먹은 기록이 아직 없어요. 먹은 메뉴를 Claude에게 알려주면 여기에 기록돼요.','tm-empty'));return}
   const dl=mk('dl',null,'tm-dl');
-  meals.forEach(([lab,f])=>{dl.append(mk('dt',lab));dl.append(markLog(mk('dd',(r[f]||'').trim()||'—'),f,day))});
-  const k=kind(r),tgt=KCAL[k],kc=num(r.kcal),pr=num(r.protein_g);
+  let sumK=0,sumP=0,nK=0;
+  meals.forEach(([lab,f])=>{dl.append(mk('dt',lab));
+    const dd=mk('dd');dd.append(markLog(mk('span',(r[f]||'').trim()||'—'),f,day));
+    const mkc=num(r[f+'_kcal']),mpr=num(r[f+'_protein']);
+    if(mkc!=null){sumK+=mkc;nK++;if(mpr!=null)sumP+=mpr;
+      const est=mk('div',null,'tm-est');
+      est.append(mk('span','예상 '),markLog(mk('b',mkc.toLocaleString()),f+'_kcal',day),mk('span',' kcal'));
+      if(mpr!=null)est.append(mk('span',' · 단백질 '),markLog(mk('b',String(mpr)),f+'_protein',day),mk('span',' g'));
+      dd.append(est)}
+    dl.append(dd)});
+  const k=kind(r),tgt=KCAL[k],dayK=num(r.kcal),dayP=num(r.protein_g);
+  const final=dayK!=null,kc=final?dayK:(nK?sumK:null),pr=final?dayP:(nK?sumP:null);
+  const totalNote=mk('p',final?'하루 합계 (확정)':`기록한 끼니까지 예상 합계 · 목표까지 약 ${Math.max(0,tgt-(kc||0)).toLocaleString()} kcal 남음`,'tm-sub');
   const items=[
     {label:'칼로리',text:kc==null?'기록 없음':`${kc.toLocaleString()} / ${tgt.toLocaleString()} kcal`,frac:kc==null?0:kc/(tgt*1.25),target:0.8,
-     color:kc==null?'var(--cds-chart-muted)':(kc>=FLOOR&&kc<=tgt*1.05)?'var(--color-ok)':'var(--color-warn)'},
+     color:kc==null?'var(--cds-chart-muted)':!final?(kc>tgt*1.05?'var(--color-warn)':'var(--tm-trail)'):(kc>=FLOOR&&kc<=tgt*1.05)?'var(--color-ok)':'var(--color-warn)'},
     {label:'단백질',text:pr==null?'기록 없음':`${pr} / 170 g`,frac:pr==null?0:pr/170,
-     color:pr==null?'var(--cds-chart-muted)':pr>=PROT?'var(--color-ok)':'var(--color-warn)'}];
+     color:pr==null?'var(--cds-chart-muted)':pr>=PROT?'var(--color-ok)':!final?'var(--tm-trail)':'var(--color-warn)'}];
   const b=mk('div',null,'tm-bars');bars(b,items);
-  el.replaceChildren(dl,b);
+  el.replaceChildren(dl,totalNote,b);
 });
 
 dash.draw('dayWorkout',el=>{
