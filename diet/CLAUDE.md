@@ -22,3 +22,9 @@
 - 하루 기록은 `daily-log.csv`에 한 줄씩 추가합니다. `workout` 칸은 `상체A`·`하체A`·`상체B`·`하체B`·`테니스`·`휴식` 중 하나로 적습니다.
 - 주간 상태 카드는 `python3 diet/tools/weekly_card.py --week N`으로 만들고, Playwright로 같은 이름의 PNG도 만들어 `progress/`에 저장합니다.
 - 새 결과 파일은 이 디렉토리에 만들고 `README.md` 목록에 추가합니다.
+
+## 외부 유료 서비스 (CellCog 등)
+
+- 추가 요금이 나올 가능성이 있으면 CellCog 작업을 하지 않습니다. 무료 크레딧으로 충분하지 않거나 결제가 필요한 경우가 여기에 해당합니다.
+- 무료 크레딧 안에서 쓰더라도 먼저 `cellcog_account`로 잔액을 확인하고, 사용자에게 묻고 나서 작업합니다.
+- 주간 이미지는 비용이 들지 않는 `tools/weekly_card.py`를 기본으로 씁니다.
