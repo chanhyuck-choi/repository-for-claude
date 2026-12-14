@@ -1,0 +1,316 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.tm{--tm-trail:#F2A33A;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.tm-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.tm-eyebrow{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);letter-spacing:.08em;text-transform:uppercase;margin:0 0 var(--cds-gap-xs)}
+.tm-take{margin:var(--cds-gap-sm) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);max-width:62ch}
+.tm-take b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.tm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--cds-gap-md)}
+.tm-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.tm-kpi h3,.tm-card h2{margin:0;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.tm-card h2{font-size:var(--cds-font-size-heading);color:var(--color-fg);margin-bottom:var(--cds-gap-xs)}
+.tm-num{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0 0;line-height:1.15}
+.tm-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0}
+.tm-ok{color:var(--color-ok)}.tm-warn{color:var(--color-warn)}.tm-bad{color:var(--color-bad)}
+.tm-map-wrap{position:relative;min-height:300px}
+.tm-map-wrap svg{display:block;width:100%}
+.tm-map-wrap text{font-family:var(--font-anthropic-sans)}
+.tm-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0;padding:0;list-style:none}
+.tm-legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.tm-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);line-height:1.5;min-width:150px;z-index:2}
+.tm-tip strong{display:block;font-size:var(--cds-font-size-body)}
+.tm-tip span{color:var(--cds-text-secondary)}
+.tm-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
+.tm-bars{display:grid;gap:var(--cds-gap-md);margin-top:var(--cds-gap-md);min-height:120px}
+.tm-bar-top{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-caption)}
+.tm-bar-top b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.tm-track{position:relative;height:10px;border-radius:5px;background:var(--cds-chart-grid);margin-top:6px}
+.tm-fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.tm-target{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--color-fg)}
+.tm-status{margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-caption)}
+.tm-table-wrap{overflow-x:auto}
+.tm-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.tm-table th,.tm-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.tm-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.tm-table td.n,.tm-table th.n{text-align:right}
+.tm-note summary{cursor:pointer;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.tm-note ul{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding-left:18px}
+</style>
+
+<div class="tm">
+  <header class="tm-head" id="title">
+    <p class="tm-eyebrow">DUSK 원정 기록 · 2026.12.14 – 2027.04.11</p>
+    <h1>87 kg 정상에서 77 kg 베이스캠프까지</h1>
+    <p class="tm-take" data-read lang="ko"><b data-draw="takeWeek" data-source="now" data-field="week" data-row="0">—</b>주차, 지금 <b data-draw="takeWeight" data-source="now" data-field="current" data-row="0">—</b> kg 지점입니다. 베이스캠프까지 <b data-draw="takeRemain" data-source="now" data-field="remain" data-row="0">—</b> kg 남았고, 계획한 길과 비교하면 <b data-draw="takePace" data-source="now" data-field="pace" data-row="0">—</b>.</p>
+  </header>
+
+  <section class="tm-kpis" id="kpis">
+    <div class="tm-card tm-kpi" id="kpi-weight" data-embeddable>
+      <h3>현재 체중</h3>
+      <p class="tm-num dash-skeleton" data-draw="kWeight" data-source="now" data-field="current" data-row="0">—</p>
+      <p class="tm-sub">가장 최근 기록 · 시작 87.0 kg</p>
+    </div>
+    <div class="tm-card tm-kpi" id="kpi-lost" data-embeddable>
+      <h3>내려온 거리</h3>
+      <p class="tm-num dash-skeleton" data-draw="kLost" data-source="now" data-field="lost" data-row="0">—</p>
+      <p class="tm-sub">목표 10 kg 중</p>
+    </div>
+    <div class="tm-card tm-kpi" id="kpi-pace" data-embeddable>
+      <h3>계획한 길과의 차이</h3>
+      <p class="tm-num dash-skeleton" data-draw="kPace" data-source="now" data-field="pace" data-row="0">—</p>
+      <p class="tm-sub">계획: 하루 0.084 kg씩, 17주에 10 kg</p>
+    </div>
+    <div class="tm-card tm-kpi" id="kpi-mission" data-embeddable>
+      <h3>이번 주 운동</h3>
+      <p class="tm-num dash-skeleton" data-draw="kMission" data-source="now" data-field="workouts" data-row="0">—</p>
+      <p class="tm-sub">헬스 4회 + 테니스 1회 = 5회</p>
+    </div>
+  </section>
+
+  <section class="tm-card" id="map" data-embeddable>
+    <h2>등고선 지도: 17주 하산 경로</h2>
+    <p class="tm-sub">세로는 체중(위가 87 kg 정상), 가로는 주차입니다. 점선은 계획한 길, 주황 선은 실제로 걸어온 길입니다. 위쪽 기호는 그 주의 피로 날씨입니다.</p>
+    <div class="tm-map-wrap" data-draw="map" data-source="weeks log"></div>
+    <ul class="tm-legend">
+      <li><i style="border-color:var(--tm-trail)"></i>실제 경로 (주 평균 체중)</li>
+      <li><i style="border-top-style:dashed;border-color:var(--cds-chart-muted)"></i>계획한 길</li>
+      <li>☀ 피로 정상 · ☁ 주의 · ⚡ 경고</li>
+    </ul>
+  </section>
+
+  <section class="tm-three" id="this-week">
+    <div class="tm-card" id="card-diet" data-embeddable>
+      <h2>식단</h2>
+      <p class="tm-sub">이번 주 기록한 날 기준</p>
+      <div class="tm-bars" data-draw="diet" data-source="now"></div>
+    </div>
+    <div class="tm-card" id="card-workout" data-embeddable>
+      <h2>운동</h2>
+      <p class="tm-sub">이번 주 목표: 헬스 4회, 테니스 1회</p>
+      <div class="tm-bars" data-draw="workout" data-source="now"></div>
+    </div>
+    <div class="tm-card" id="card-stress" data-embeddable>
+      <h2>스트레스</h2>
+      <p class="tm-sub">피로도 주 평균 (1 좋음 – 5 나쁨)</p>
+      <div class="tm-bars" data-draw="stress" data-source="now"></div>
+      <p class="tm-status" data-draw="stressStatus" data-source="now" data-field="fatigue" data-row="0">—</p>
+    </div>
+  </section>
+
+  <section class="tm-card" id="trail-log" data-embeddable>
+    <h2>주간 산행 일지</h2>
+    <div class="tm-table-wrap">
+      <table class="tm-table" data-source="weeks" data-row-key="week">
+        <thead><tr>
+          <th data-field="week">주차</th>
+          <th class="n" data-field="weight">평균 체중</th>
+          <th class="n" data-field="plan">계획</th>
+          <th class="n" data-field="pace">차이</th>
+          <th class="n" data-field="gym">헬스</th>
+          <th class="n" data-field="tennis">테니스</th>
+          <th class="n" data-field="kcal_ok">칼로리 지킨 날</th>
+          <th class="n" data-field="prot_ok">단백질 지킨 날</th>
+          <th data-field="fatigue">피로</th>
+        </tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="tm-note" id="notes">
+    <summary>기준 설명</summary>
+    <ul data-read lang="ko">
+      <li>계획한 길: 2026-12-14에 87 kg에서 출발해 119일 뒤 77 kg에 닿는 직선입니다. 차이는 기록한 날마다 (실제 체중 − 그날 계획 체중)을 구해 평균한 값입니다.</li>
+      <li>칼로리 지킨 날: 1,800 kcal 이상이고, 그날 목표(헬스 2,200 / 테니스 2,300 / 휴식 1,900 kcal)의 105% 이하인 날입니다.</li>
+      <li>단백질 지킨 날: 153 g(목표 170 g의 90%) 이상 먹은 날입니다.</li>
+      <li>피로 판정: 세 항목 중 하나라도 5이면 경고, 4 이상이거나 합계가 10 이상이면 주의, 나머지는 정상입니다.</li>
+      <li>운동 종류는 기록의 workout 칸(상체A·하체A·상체B·하체B·테니스·휴식)으로 셉니다.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+const START='2026-12-14', START_KG=87, GOAL_KG=77, DAYS=119, WEEKS=17;
+const KCAL={gym:2200,tennis:2300,rest:1900}, FLOOR=1800, PROT=170*0.9;
+const num=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:null};
+const dayIdx=s=>Math.round((Date.parse(String(s).trim()+'T00:00:00Z')-Date.parse(START+'T00:00:00Z'))/864e5);
+const kind=r=>{const w=((r.workout||'')+' '+(r.day_type||'')).toLowerCase();
+  if(w.includes('테니스')||w.includes('tennis'))return'tennis';
+  if(w.includes('상체')||w.includes('하체')||w.includes('헬스')||w.includes('gym'))return'gym';return'rest'};
+const planAt=d=>START_KG-(START_KG-GOAL_KG)*d/DAYS;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const r1=v=>v==null?null:Math.round(v*10)/10;
+window.tmFatigue=(p,a,l)=>{const f=[p,a,l].filter(v=>v!=null);if(!f.length)return'기록 없음';
+  const mx=Math.max(...f),sm=f.reduce((x,y)=>x+y,0);return mx>=5?'경고':(mx>=4||sm>=10)?'주의':'정상'};
+
+dash.calc('weeks',{inputs:['log'],title:'주별 요약',
+  description:'기록을 주(월요일 시작) 단위로 묶어 평균 체중, 계획과의 차이, 운동 횟수, 식단 달성일, 피로 평균을 구합니다.',
+  fn:(log)=>{
+    const rows=log.map(r=>({...r,d:dayIdx(r.date)})).filter(r=>Number.isFinite(r.d)&&r.d>=0);
+    if(!rows.length)return[];
+    const last=Math.max(...rows.map(r=>Math.floor(r.d/7)+1));
+    const out=[];
+    for(let w=1;w<=last;w++){
+      const wk=rows.filter(r=>Math.floor(r.d/7)+1===w);
+      const ws=wk.filter(r=>num(r.weight_kg)!=null);
+      const kc=wk.filter(r=>num(r.kcal)!=null), pr=wk.filter(r=>num(r.protein_g)!=null);
+      const fa=c=>r1(avg(wk.map(r=>num(r[c])).filter(v=>v!=null)));
+      const fp=fa('fatigue_physical'),ft=fa('fatigue_attention'),fl=fa('fatigue_alarm');
+      out.push({week:w,days:wk.length,
+        weight:r1(avg(ws.map(r=>num(r.weight_kg)))),
+        plan:r1(ws.length?avg(ws.map(r=>planAt(r.d))):planAt(w*7-1)),
+        pace:ws.length?Math.round(avg(ws.map(r=>num(r.weight_kg)-planAt(r.d)))*100)/100:null,
+        x:ws.length?avg(ws.map(r=>r.d))/7:null,
+        gym:wk.filter(r=>kind(r)==='gym').length,
+        tennis:wk.filter(r=>kind(r)==='tennis').length,
+        kcal_ok:kc.filter(r=>{const k=num(r.kcal);return k>=FLOOR&&k<=KCAL[kind(r)]*1.05}).length,
+        kcal_days:kc.length,
+        prot_ok:pr.filter(r=>num(r.protein_g)>=PROT).length,
+        prot_days:pr.length,
+        fat_phys:fp,fat_attn:ft,fat_alarm:fl,fatigue:window.tmFatigue(fp,ft,fl)});
+    }
+    return out;
+  }});
+
+dash.calc('now',{inputs:['log','weeks'],title:'현재 상태',
+  description:'가장 최근 체중과 감량, 남은 거리, 그날 계획과의 차이, 이번 주 운동·식단·피로 요약입니다.',
+  fn:(log,weeks)=>{
+    if(!weeks||!weeks.length)return[];
+    const ws=log.map(r=>({d:dayIdx(r.date),w:num(r.weight_kg)})).filter(r=>r.w!=null&&Number.isFinite(r.d)).sort((a,b)=>a.d-b.d);
+    const cur=ws.length?ws[ws.length-1]:{d:0,w:START_KG};
+    const wk=weeks[weeks.length-1];
+    return[{...wk,current:cur.w,lost:r1(START_KG-cur.w),remain:r1(cur.w-GOAL_KG),
+      pace:Math.round((cur.w-planAt(cur.d))*10)/10,workouts:wk.gym+wk.tennis}];
+  }});
+
+const fmt=(v,d=1)=>v==null?'—':v.toFixed(d);
+const paceWords=p=>p==null?'—':Math.abs(p)<0.05?'같은 위치에 있습니다':p<0?`${Math.abs(p).toFixed(1)} kg 앞서 있습니다`:`${p.toFixed(1)} kg 뒤처져 있습니다`;
+function nowRow(el){const s=dash.data('now');
+  if(s.status!=='loading')el.classList.remove('dash-skeleton');
+  return s.status==='ok'&&s.data&&s.data.length?s.data[0]:null}
+const put=(name,f)=>dash.draw(name,el=>{const r=nowRow(el);el.textContent=r?f(r):'—'});
+put('takeWeek',r=>String(r.week));
+put('takeWeight',r=>fmt(r.current));
+put('takeRemain',r=>fmt(r.remain));
+put('takePace',r=>paceWords(r.pace));
+put('kWeight',r=>fmt(r.current)+' kg');
+put('kLost',r=>fmt(r.lost)+' kg');
+put('kMission',r=>`${r.workouts} / 5`);
+dash.draw('kPace',el=>{const r=nowRow(el);if(!r){el.textContent='—';return}
+  const p=r.pace;el.textContent=(p>0?'+':p<0?'−':'±')+Math.abs(p).toFixed(1)+' kg';
+  el.className='tm-num '+(p<=0?'tm-ok':p<=0.5?'tm-warn':'tm-bad')});
+
+function bars(el,items){
+  el.replaceChildren(...items.map(it=>{
+    const box=document.createElement('div');
+    const top=document.createElement('div');top.className='tm-bar-top';
+    const l=document.createElement('span');l.textContent=it.label;
+    const v=document.createElement('b');v.textContent=it.text;top.append(l,v);
+    const tr=document.createElement('div');tr.className='tm-track';
+    const fi=document.createElement('div');fi.className='tm-fill';
+    fi.style.width=Math.max(0,Math.min(1,it.frac))*100+'%';fi.style.background=it.color||'var(--tm-trail)';
+    tr.append(fi);
+    if(it.target!=null){const t=document.createElement('div');t.className='tm-target';t.style.left=`calc(${it.target*100}% - 1px)`;tr.append(t)}
+    box.append(top,tr);return box}));
+}
+dash.draw('diet',el=>{const r=nowRow(el);if(!r){el.textContent='—';return}
+  bars(el,[
+    {label:'칼로리 목표 지킨 날',text:r.kcal_days?`${r.kcal_ok} / ${r.kcal_days}일`:'기록 없음',frac:r.kcal_days?r.kcal_ok/r.kcal_days:0},
+    {label:'단백질 153 g 이상',text:r.prot_days?`${r.prot_ok} / ${r.prot_days}일`:'기록 없음',frac:r.prot_days?r.prot_ok/r.prot_days:0}]);
+});
+dash.draw('workout',el=>{const r=nowRow(el);if(!r){el.textContent='—';return}
+  bars(el,[{label:'헬스',text:`${r.gym} / 4회`,frac:r.gym/4},{label:'테니스',text:`${r.tennis} / 1회`,frac:r.tennis}]);
+});
+const fatColor=v=>v==null?'var(--cds-chart-muted)':v<=3?'var(--color-ok)':v<5?'var(--color-warn)':'var(--color-bad)';
+dash.draw('stress',el=>{const r=nowRow(el);if(!r){el.textContent='—';return}
+  const it=(label,v)=>({label,text:v==null?'기록 없음':`${v.toFixed(1)} / 5`,frac:v==null?0:v/5,color:fatColor(v),target:3/5});
+  bars(el,[it('육체적',r.fat_phys),it('주의력',r.fat_attn),it('경보',r.fat_alarm)]);
+});
+const STAT={정상:['☀ 정상 · 계획대로','tm-ok'],주의:['☁ 주의 · 운동 강도 한 단계 낮춤','tm-warn'],경고:['⚡ 경고 · 휴식과 수면 우선','tm-bad'],'기록 없음':['피로 기록 없음','']};
+dash.draw('stressStatus',el=>{const r=nowRow(el);if(!r){el.textContent='—';return}
+  const[t,c]=STAT[r.fatigue]||STAT['기록 없음'];el.textContent=t;el.className='tm-status '+c});
+
+dash.draw('table',tb=>{const s=dash.data('weeks');
+  if(s.status==='error'){tb.replaceChildren();const tr=tb.insertRow(),td=tr.insertCell();td.colSpan=9;td.textContent='기록을 불러오지 못했습니다.';return}
+  const rows=s.status==='ok'?s.data:[];
+  tb.replaceChildren(...rows.slice().reverse().map(r=>{const tr=document.createElement('tr');tr.dataset.key=String(r.week);
+    const c=(t,n)=>{const td=document.createElement('td');td.textContent=t;if(n)td.className='n';tr.append(td)};
+    c(String(r.week));c(r.weight==null?'—':r.weight.toFixed(1)+' kg',1);c(r.plan.toFixed(1)+' kg',1);
+    c(r.pace==null?'—':(r.pace>0?'+':'')+r.pace.toFixed(1)+' kg',1);c(`${r.gym}/4`,1);c(`${r.tennis}/1`,1);
+    c(r.kcal_days?`${r.kcal_ok}/${r.kcal_days}`:'—',1);c(r.prot_days?`${r.prot_ok}/${r.prot_days}`:'—',1);c(r.fatigue);return tr}));
+});
+
+dash.draw('map',el=>{
+  const s=dash.data('weeks');
+  if(s.status==='error'){el.textContent='기록을 불러오지 못했습니다.';return}
+  if(s.status!=='ok'){el.textContent='—';return}
+  const weeks=s.data||[];
+  const W=Math.max(300,el.clientWidth),H=Math.round(Math.max(280,Math.min(440,W*0.48)));
+  const m={l:52,r:18,t:40,b:30};
+  const x=d3.scaleLinear().domain([0,WEEKS]).range([m.l,W-m.r]);
+  const y=d3.scaleLinear().domain([GOAL_KG-0.6,START_KG+0.6]).range([H-m.b,m.t]);
+  el.replaceChildren();
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H)
+    .attr('role','img').attr('aria-label',`등고선 지도. 87 kg에서 77 kg까지 17주 계획 경로와 실제 경로. 현재 ${weeks.length}주차까지 기록됨.`);
+  // 등고선
+  const wob=(k)=>d3.range(0,61).map(i=>{const t=i/60,xx=m.l+(W-m.l-m.r)*t;
+    return[xx,y(k)+3.2*Math.sin(t*9+k*1.7)+2*Math.sin(t*23+k)]});
+  const line=d3.line().curve(d3.curveBasis);
+  const ks=d3.range(GOAL_KG,START_KG+1);
+  svg.append('g').selectAll('path').data(ks).join('path').attr('d',k=>line(wob(k)))
+    .attr('fill','none').style('stroke','var(--cds-chart-grid)').attr('stroke-width',k=>k%5===2?1.6:1);
+  svg.append('g').selectAll('text').data(ks.filter(k=>k%2===1)).join('text')
+    .attr('x',m.l-8).attr('y',k=>y(k)+4).attr('text-anchor','end').style('fill','var(--cds-text-secondary)')
+    .style('font-size','var(--cds-font-size-caption)').text(k=>k+' kg');
+  // 베이스캠프
+  svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(GOAL_KG)).attr('y2',y(GOAL_KG))
+    .style('stroke','var(--cds-chart-reference)').attr('stroke-width',1.5);
+  svg.append('text').attr('x',m.l+6).attr('y',y(GOAL_KG)-6).attr('text-anchor','start').style('fill','var(--cds-text-secondary)')
+    .style('font-size','var(--cds-font-size-caption)').text('베이스캠프 77 kg');
+  // 주차 눈금
+  const ticks=d3.range(0,WEEKS+1,W<520?4:2);
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x',d=>x(d)).attr('y',H-8)
+    .attr('text-anchor',(d,i)=>i===0?'start':d===WEEKS?'end':'middle').style('fill','var(--cds-text-secondary)')
+    .style('font-size','var(--cds-font-size-caption)').text(d=>d===0?'출발':d+'주');
+  // 계획 경로
+  svg.append('line').attr('x1',x(0)).attr('y1',y(START_KG)).attr('x2',x(WEEKS)).attr('y2',y(GOAL_KG))
+    .style('stroke','var(--cds-chart-muted)').attr('stroke-width',2).attr('stroke-dasharray','6 5');
+  // 실제 경로
+  const pts=[{x:0,w:START_KG,week:0}].concat(weeks.filter(r=>r.weight!=null).map(r=>({x:r.x,w:r.weight,week:r.week})));
+  if(pts.length>1)svg.append('path').attr('d',d3.line().x(p=>x(p.x)).y(p=>y(p.w))(pts))
+    .attr('fill','none').style('stroke','var(--tm-trail)').attr('stroke-width',2.5).attr('stroke-linejoin','round');
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx',p=>x(p.x)).attr('cy',p=>y(p.w)).attr('r',5)
+    .style('fill','var(--tm-trail)').style('stroke','var(--color-panel)').attr('stroke-width',2);
+  const lastP=pts[pts.length-1];
+  const fg=svg.append('g').attr('transform',`translate(${x(lastP.x)},${y(lastP.w)})`);
+  fg.append('line').attr('y1',0).attr('y2',-26).style('stroke','var(--color-fg)').attr('stroke-width',1.5);
+  fg.append('path').attr('d','M0,-26 L14,-21 L0,-16 Z').style('fill','var(--tm-trail)');
+  const lab=fg.append('text').attr('x',18).attr('y',-14).style('fill','var(--color-fg)')
+    .style('font-size','var(--cds-font-size-caption)').style('font-weight','600').text((lastP.week?lastP.week+'주 평균 ':'출발 ')+lastP.w.toFixed(1)+' kg');
+  // 피로 날씨
+  const ICON={정상:['☀','var(--color-ok)'],주의:['☁','var(--color-warn)'],경고:['⚡','var(--color-bad)']};
+  svg.append('g').selectAll('text').data(weeks.filter(r=>ICON[r.fatigue])).join('text')
+    .attr('x',r=>x(r.week-0.5)).attr('y',m.t-18).attr('text-anchor','middle').style('font-size','15px')
+    .style('fill',r=>ICON[r.fatigue][1]).text(r=>ICON[r.fatigue][0]);
+  // 툴팁
+  const tip=document.createElement('div');tip.className='tm-tip';tip.hidden=true;el.append(tip);
+  const band=svg.append('g');
+  band.selectAll('rect').data(d3.range(1,WEEKS+1)).join('rect').attr('x',w=>x(w-1)).attr('y',m.t-30)
+    .attr('width',x(1)-x(0)).attr('height',H-m.b-m.t+30).attr('fill','transparent')
+    .on('pointerenter pointermove',(ev,w)=>{
+      const r=weeks.find(d=>d.week===w), plan=planAt(w*7-1);
+      tip.replaceChildren();
+      const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;tip.append(e);if(tag==='span')tip.append(document.createElement('br'))};
+      add('strong',`${w}주차`);
+      if(!r){add('span',`계획: 주말 ${plan.toFixed(1)} kg`);add('span','아직 기록 없음')}
+      else{add('span',`평균 체중 ${r.weight==null?'—':r.weight.toFixed(1)+' kg'} · 계획 ${r.plan.toFixed(1)} kg`);
+        add('span',`차이 ${r.pace==null?'—':(r.pace>0?'+':'')+r.pace.toFixed(1)+' kg'}`);
+        add('span',`헬스 ${r.gym}/4 · 테니스 ${r.tennis}/1`);add('span',`피로 ${r.fatigue}`)}
+      tip.hidden=false;
+      const [px,py]=d3.pointer(ev,el);const tw=tip.offsetWidth;
+      tip.style.left=Math.min(Math.max(0,px+12),el.clientWidth-tw)+'px';tip.style.top=Math.max(0,py-70)+'px';
+    })
+    .on('pointerleave',()=>{tip.hidden=true});
+});
+</script>

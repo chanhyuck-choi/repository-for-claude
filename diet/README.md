@@ -10,6 +10,7 @@
 - [식사 계획 검토 기록](meal-reviews/)
 - [주간 캐릭터 이미지 (DUSK)](progress/)
 - [주간 상태 카드 생성 스크립트](tools/weekly_card.py)
+- [대시보드: DUSK 17주 감량 지도](https://claude.ai/artifact/EKnSCr4dPo1WT8C9UKVwMm) (페이지 원본: [dashboard/index.html](dashboard/index.html))
 - [식사 계획 검토 지침](CLAUDE.md)
 - [닭가슴살 100g 영양성분](chicken-breast-100g.md)
 
