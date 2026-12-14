@@ -8,5 +8,6 @@
 - [헬스 루틴 (주 4회)](workout-routine.html)
 - [일일 기록](daily-log.csv)
 - [식사 계획 검토 기록](meal-reviews/)
+- [주간 캐릭터 이미지 (DUSK)](progress/)
 - [식사 계획 검토 지침](CLAUDE.md)
 - [닭가슴살 100g 영양성분](chicken-breast-100g.md)
