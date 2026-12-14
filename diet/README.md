@@ -5,6 +5,8 @@
 ## 목록
 
 - [다이어트 계획 (식단·운동·스트레스)](plan.md)
+- [헬스 루틴 (주 4회)](workout-routine.html)
 - [일일 기록](daily-log.csv)
+- [식사 계획 검토 기록](meal-reviews/)
 - [식사 계획 검토 지침](CLAUDE.md)
 - [닭가슴살 100g 영양성분](chicken-breast-100g.md)
