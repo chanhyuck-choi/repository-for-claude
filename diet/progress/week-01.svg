@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232A3A"/><stop offset="1" stop-color="#141A2B"/></linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <rect x="60" y="300" width="22" height="560" fill="#2B3142"/><rect x="200" y="300" width="22" height="560" fill="#2B3142"/>
+  <rect x="50" y="300" width="182" height="16" fill="#2B3142"/>
+  <rect x="0" y="880" width="1080" height="200" fill="#10141F"/>
+  <!-- 상단 배너 -->
+  <rect width="1080" height="110" fill="#1E2A4A"/>
+  <text x="540" y="72" font-size="46" font-weight="800" text-anchor="middle" fill="#F4F1EA">WEEK 1  ·  87.0 kg  <tspan fill="#F2A33A">→ goal 77 kg</tspan></text>
+  
+  <g>
+    <!-- 망토 -->
+    <path d="M222.0,330 L186.0,530 L414.0,530 L378.0,330 Z" fill="#4A4D52"/>
+    <!-- 다리 -->
+    <path d="M228.0,584 L266,780" stroke="#1E2A4A" stroke-width="56.0" stroke-linecap="round"/>
+    <path d="M372.0,584 L334,780" stroke="#1E2A4A" stroke-width="56.0" stroke-linecap="round"/>
+    <rect x="230" y="768" width="64" height="34" rx="12" fill="#1E2A4A"/>
+    <rect x="306" y="768" width="64" height="34" rx="12" fill="#1E2A4A"/>
+    <rect x="234" y="762" width="56" height="6" fill="#F2A33A"/>
+    <rect x="310" y="762" width="56" height="6" fill="#F2A33A"/>
+    <!-- 몸통 -->
+    <path d="M212.0,330 Q206.0,390 199.6,450 Q186.0,480 220.0,520 L224.0,590 L376.0,590 L380.0,520 Q414.0,480 400.4,450 Q394.0,390 388.0,330 Q300,300 212.0,330 Z" fill="#1E2A4A"/>
+    <ellipse cx="300" cy="475" rx="103.8" ry="78.0" fill="#26345A" opacity="0.55"/>
+    <line x1="300" y1="430" x2="300" y2="510" stroke="#101833" stroke-width="3" opacity="0.00"/>
+    <!-- 벨트 -->
+    <rect x="218.0" y="514" width="164.0" height="22" rx="4" fill="#3A3D42"/>
+    <circle cx="300" cy="525" r="12" fill="#F2A33A"/>
+    <!-- 엠블럼: 초승달 + 덤벨 -->
+    <g transform="translate(300,392)">
+      <circle r="30" fill="#F2A33A"/><circle cx="12" cy="-6" r="26" fill="#1E2A4A"/>
+      <rect x="-12" y="-3" width="26" height="6" fill="#F2A33A"/>
+      <rect x="-16" y="-9" width="6" height="18" rx="2" fill="#F2A33A"/>
+      <rect x="12" y="-9" width="6" height="18" rx="2" fill="#F2A33A"/>
+    </g>
+    <path d="M218.0,338 L180.0,450 L170.0,350" stroke="#1E2A4A" stroke-width="38.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M218.0,338 L180.0,450" stroke="#2A3A66" stroke-width="17.1" stroke-linecap="round" opacity="0.25"/><circle cx="170.0" cy="350" r="18.05" fill="#1E2A4A"/><rect x="151.95" y="361.4" width="36.1" height="6" fill="#F2A33A"/><rect x="136.0" y="344" width="68" height="12" rx="3" fill="#8A8F98"/><rect x="124.0" y="328" width="18" height="44" rx="5" fill="#22252B"/><rect x="198.0" y="328" width="18" height="44" rx="5" fill="#22252B"/>
+    <path d="M382.0,338 L420.0,450 L430.0,350" stroke="#1E2A4A" stroke-width="38.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M382.0,338 L420.0,450" stroke="#2A3A66" stroke-width="17.1" stroke-linecap="round" opacity="0.25"/><circle cx="430.0" cy="350" r="18.05" fill="#1E2A4A"/><rect x="411.95" y="361.4" width="36.1" height="6" fill="#F2A33A"/><rect x="396.0" y="344" width="68" height="12" rx="3" fill="#8A8F98"/><rect x="384.0" y="328" width="18" height="44" rx="5" fill="#22252B"/><rect x="458.0" y="328" width="18" height="44" rx="5" fill="#22252B"/>
+    <!-- 망토 고리 -->
+    <circle cx="238.0" cy="334" r="8" fill="#F2A33A"/>
+    <circle cx="362.0" cy="334" r="8" fill="#F2A33A"/>
+    <!-- 머리 -->
+    <rect x="278" y="310" width="44" height="34" fill="#E9C2A0"/>
+    <ellipse cx="300" cy="282" rx="46.0" ry="58" fill="#E9C2A0"/>
+    <path d="M252.0,280 Q254.0,212 300,210 Q346.0,212 348.0,280 L342.0,278 Q300,290 258.0,278 Z" fill="#3A3D42"/>
+    <path d="M266,226 L272,186 L286,216 Z" fill="#3A3D42"/>
+    <path d="M334,226 L328,186 L314,216 Z" fill="#3A3D42"/>
+    <path d="M258.0,278 Q300,290 342.0,278" stroke="#F2A33A" stroke-width="4" fill="none"/>
+    <ellipse cx="283" cy="256" rx="12" ry="7" fill="#FFFFFF"/>
+    <ellipse cx="317" cy="256" rx="12" ry="7" fill="#FFFFFF"/>
+    <path d="M282,304 Q300,318 318,304" stroke="#5A2E1E" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 오른쪽 패널 -->
+  <rect x="570" y="150" width="480" height="700" rx="24" fill="#0E1322" opacity="0.82"/>
+  <text x="600" y="205" font-size="30" font-weight="800" fill="#F2A33A">이번 주 미션</text>
+  <text x="600" y="255" font-size="26" fill="#F4F1EA">헬스</text><text x="1020" y="255" font-size="26" fill="#F4F1EA" text-anchor="end" font-weight="700">0/4</text><rect x="600" y="267" width="420" height="14" rx="7" fill="#2E3648"/><rect x="600" y="267" width="0.0" height="14" rx="7" fill="#F2A33A"/>
+  <text x="600" y="325" font-size="26" fill="#F4F1EA">테니스</text><text x="1020" y="325" font-size="26" fill="#F4F1EA" text-anchor="end" font-weight="700">0/1</text><rect x="600" y="337" width="420" height="14" rx="7" fill="#2E3648"/><rect x="600" y="337" width="0.0" height="14" rx="7" fill="#F2A33A"/>
+  <text x="600" y="395" font-size="26" fill="#F4F1EA">칼로리 목표 지킨 날</text><text x="1020" y="395" font-size="26" fill="#F4F1EA" text-anchor="end" font-weight="700">기록 없음</text><rect x="600" y="407" width="420" height="14" rx="7" fill="#2E3648"/><rect x="600" y="407" width="0.0" height="14" rx="7" fill="#F2A33A"/>
+  <text x="600" y="465" font-size="26" fill="#F4F1EA">단백질 153g 이상</text><text x="1020" y="465" font-size="26" fill="#F4F1EA" text-anchor="end" font-weight="700">기록 없음</text><rect x="600" y="477" width="420" height="14" rx="7" fill="#2E3648"/><rect x="600" y="477" width="0.0" height="14" rx="7" fill="#F2A33A"/>
+  <text x="600" y="550" font-size="30" font-weight="800" fill="#F2A33A">피로도 (주 평균)</text>
+  <text x="600" y="600" font-size="26" fill="#F4F1EA">육체적</text><text x="1020" y="600" font-size="26" fill="#F4F1EA" text-anchor="end" font-weight="700">기록 없음</text><rect x="600" y="612" width="420" height="14" rx="7" fill="#2E3648"/><rect x="600" y="612" width="0.0" height="14" rx="7" fill="#9AA3B5"/>
+  <text x="600" y="670" font-size="26" fill="#F4F1EA">주의력</text><text x="1020" y="670" font-size="26" fill="#F4F1EA" text-anchor="end" font-weight="700">기록 없음</text><rect x="600" y="682" width="420" height="14" rx="7" fill="#2E3648"/><rect x="600" y="682" width="0.0" height="14" rx="7" fill="#9AA3B5"/>
+  <text x="600" y="740" font-size="26" fill="#F4F1EA">경보</text><text x="1020" y="740" font-size="26" fill="#F4F1EA" text-anchor="end" font-weight="700">기록 없음</text><rect x="600" y="752" width="420" height="14" rx="7" fill="#2E3648"/><rect x="600" y="752" width="0.0" height="14" rx="7" fill="#9AA3B5"/>
+  <text x="600" y="820" font-size="26" font-weight="700" fill="#9AA3B5">● 피로 기록 없음</text>
+  <!-- 하단 진행 바 -->
+  <text x="60" y="935" font-size="28" fill="#F4F1EA">감량 0.0 / 10 kg</text>
+  <text x="1020" y="935" font-size="28" fill="#F4F1EA" text-anchor="end">1 / 17 주차 · 운동 누적 0회</text>
+  <rect x="60" y="955" width="960" height="22" rx="11" fill="#2E3648"/>
+  <rect x="60" y="955" width="0.0" height="22" rx="11" fill="#F2A33A"/>
+  <text x="540" y="1040" font-size="30" font-style="italic" text-anchor="middle" fill="#9AA3B5">Day 1. The training begins.</text>
+</svg>

@@ -19,5 +19,6 @@
 
 ## 기록
 
-- 하루 기록은 `daily-log.csv`에 한 줄씩 추가합니다.
+- 하루 기록은 `daily-log.csv`에 한 줄씩 추가합니다. `workout` 칸은 `상체A`·`하체A`·`상체B`·`하체B`·`테니스`·`휴식` 중 하나로 적습니다.
+- 주간 상태 카드는 `python3 diet/tools/weekly_card.py --week N`으로 만들고, Playwright로 같은 이름의 PNG도 만들어 `progress/`에 저장합니다.
 - 새 결과 파일은 이 디렉토리에 만들고 `README.md` 목록에 추가합니다.
