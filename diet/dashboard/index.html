@@ -36,6 +36,31 @@
 .tm-table td.n,.tm-table th.n{text-align:right}
 .tm-note summary{cursor:pointer;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .tm-note ul{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding-left:18px}
+.tm-today-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--cds-gap-sm)}
+.tm-today-head h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-heading);margin:0}
+.tm-day{display:flex;align-items:center;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tm-dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--cds-gap-md);margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-body)}
+.tm-dl dt{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding-top:2px}
+.tm-dl dd{margin:0;overflow-wrap:anywhere}
+.tm-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-md) 0 0}
+.tm-tag{display:inline-block;font-size:var(--cds-font-size-caption);padding:2px 10px;border-radius:99px;border:1px solid var(--color-border-line);margin-top:var(--cds-gap-sm)}
+.tm-ex{margin:var(--cds-gap-sm) 0 0;padding:0;list-style:none;font-size:var(--cds-font-size-body)}
+.tm-ex li{display:flex;justify-content:space-between;gap:var(--cds-gap-md);padding:5px 0;border-bottom:1px dashed var(--color-border-line)}
+.tm-ex li span{color:var(--color-fg-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm-quote{margin:var(--cds-gap-md) 0 0;padding:var(--cds-pad-md);border-left:3px solid var(--tm-trail);background:var(--color-bg);border-radius:0 var(--cds-radius) var(--cds-radius) 0;font-size:var(--cds-font-size-body)}
+.tm-quote p{margin:0 0 4px}.tm-quote small{color:var(--color-fg-muted)}
+.tm-diary{margin-top:var(--cds-gap-lg);padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line);display:grid;gap:var(--cds-gap-sm)}
+.tm-diary h3{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.tm-diary fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tm-diary legend{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:4px}
+.tm-diary fieldset label{font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:99px;padding:4px 10px;cursor:pointer}
+.tm-diary fieldset input{position:absolute;opacity:0;pointer-events:none}
+.tm-diary fieldset label:has(input:checked){background:var(--tm-trail);border-color:var(--tm-trail);color:#1a1a1a}
+.tm-diary fieldset label:has(input:focus-visible){outline:2px solid var(--tm-trail);outline-offset:2px}
+.tm-diary .tm-field{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.tm-diary input[type=text]{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:8px 10px;width:100%;box-sizing:border-box}
+.tm-diary button{justify-self:start;font:inherit;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);background:var(--color-fg);color:var(--color-bg);border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
+.tm-diary .tm-msg{margin:0;font-size:var(--cds-font-size-caption)}
 </style>
 
 <div class="tm">
@@ -44,6 +69,51 @@
     <h1>87 kg 정상에서 77 kg 베이스캠프까지</h1>
     <p class="tm-take" data-read lang="ko"><b data-draw="takeWeek" data-source="now" data-field="week" data-row="0">—</b>주차, 지금 <b data-draw="takeWeight" data-source="now" data-field="current" data-row="0">—</b> kg 지점입니다. 베이스캠프까지 <b data-draw="takeRemain" data-source="now" data-field="remain" data-row="0">—</b> kg 남았고, 계획한 길과 비교하면 <b data-draw="takePace" data-source="now" data-field="pace" data-row="0">—</b>.</p>
   </header>
+
+  <section id="today">
+    <div class="tm-today-head">
+      <h2>하루 기록</h2>
+      <label class="tm-day">날짜 <select class="dash-select" data-draw="daySel" aria-label="볼 날짜" data-source="log diary"></select></label>
+    </div>
+    <div class="tm-three" style="margin-top:var(--cds-gap-md)">
+      <div class="tm-card" id="day-diet" data-embeddable>
+        <h2>식단</h2>
+        <p class="tm-sub">먹은 메뉴와 하루 합계</p>
+        <div data-draw="dayDiet" data-source="log"></div>
+      </div>
+      <div class="tm-card" id="day-workout" data-embeddable>
+        <h2>운동</h2>
+        <p class="tm-sub">한 운동과 루틴 종목</p>
+        <div data-draw="dayWorkout" data-source="log"></div>
+      </div>
+      <div class="tm-card" id="day-mind" data-embeddable>
+        <h2>멘탈</h2>
+        <p class="tm-sub">피로도 세 가지 (1 좋음 – 5 나쁨)와 마음 일기</p>
+        <div data-draw="dayMind" data-source="log diary"></div>
+        <form class="tm-diary" id="diary-form">
+          <h3>오늘의 마음 일기</h3>
+          <p class="tm-sub" style="margin:0">오늘 하루 마음은 어땠나요? 짧게 세 줄이면 충분해요.</p>
+          <fieldset>
+            <legend>오늘 기분</legend>
+            <label><input type="radio" name="mood" value="1">아주 나쁨</label>
+            <label><input type="radio" name="mood" value="2">나쁨</label>
+            <label><input type="radio" name="mood" value="3">보통</label>
+            <label><input type="radio" name="mood" value="4">좋음</label>
+            <label><input type="radio" name="mood" value="5">아주 좋음</label>
+          </fieldset>
+          <label class="tm-field">오늘을 한 줄로
+            <input type="text" name="line" maxlength="140" placeholder="예: 회의가 길었지만 운동은 지켰다"></label>
+          <label class="tm-field">마음을 무겁게 한 것
+            <input type="text" name="hard" maxlength="140" placeholder="예: 오후 내내 집중이 안 됐다"></label>
+          <label class="tm-field">잘한 것 하나
+            <input type="text" name="good" maxlength="140" placeholder="예: 야식 참고 일찍 잤다"></label>
+          <button type="submit">일기 저장</button>
+          <p class="tm-msg tm-ok" id="diary-saved" hidden>저장했어요.</p>
+          <p class="tm-msg tm-bad" id="diary-unsaved" hidden>저장하지 못했어요. 잠시 후 다시 눌러 주세요.</p>
+        </form>
+      </div>
+    </div>
+  </section>
 
   <section class="tm-kpis" id="kpis">
     <div class="tm-card tm-kpi" id="kpi-weight" data-embeddable>
@@ -312,5 +382,124 @@ dash.draw('map',el=>{
       tip.style.left=Math.min(Math.max(0,px+12),el.clientWidth-tw)+'px';tip.style.top=Math.max(0,py-70)+'px';
     })
     .on('pointerleave',()=>{tip.hidden=true});
+});
+
+// ---------- 하루 기록 ----------
+const ROUTINE={
+  '상체A':['상체 A · 미는 운동',[['벤치프레스 (스미스)','3×10'],['랫풀다운','3×10'],['시티드 숄더 프레스','3×10'],['덤벨 킥백','2×12 양쪽'],['플랭크','3×30초']]],
+  '하체A':['하체 A',[['레그 프레스','3×10'],['레그 컬','3×12'],['고블릿 스쿼트','3×10'],['카프 레이즈','2×15'],['데드버그','3×10 양쪽']]],
+  '상체B':['상체 B · 당기는 운동',[['케이블 하이 로우','3×10'],['인클라인 덤벨 프레스','3×10'],['원암 덤벨 로우','3×10 양쪽'],['사이드 레터럴 레이즈','2×12'],['덤벨 컬','2×12']]],
+  '하체B':['하체 B',[['루마니안 데드리프트','3×10'],['레그 익스텐션','3×12'],['워킹 런지','2×10 양쪽'],['글루트 브릿지','3×12'],['사이드 플랭크','2×20초 양쪽'],['백 익스텐션 (선택)','2×12']]],
+  '테니스':['테니스',[['테니스','2시간']]]};
+const MOOD={1:'아주 나쁨',2:'나쁨',3:'보통',4:'좋음',5:'아주 좋음'};
+const pad=n=>String(n).padStart(2,'0');
+const localToday=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+window.tmDay=window.tmDay||localToday();
+let tmFormDirty=false;
+const logRow=day=>{const s=dash.data('log');return s.status==='ok'?s.data.find(r=>String(r.date).trim()===day)||null:null};
+const diaryRow=day=>{const s=dash.data('diary');return s.status==='ok'?(s.data||[]).find(r=>r.id===day)||null:null};
+const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const markLog=(e,field,day)=>{e.dataset.source='log';e.dataset.field=field;e.dataset.where='date='+day;return e};
+const dayLabel=d=>{const t=new Date(d+'T00:00:00Z');return `${t.getUTCMonth()+1}월 ${t.getUTCDate()}일 (${'일월화수목금토'[t.getUTCDay()]})`};
+
+function fillForm(){
+  const r=diaryRow(window.tmDay)||{};
+  document.querySelectorAll('#diary-form').forEach(f=>{
+    f.querySelectorAll('input[name=mood]').forEach(i=>{i.checked=String(r.mood||'')===i.value});
+    ['line','hard','good'].forEach(n=>f.querySelectorAll(`input[name=${n}]`).forEach(i=>{i.value=r[n]||''}));
+  });
+  tmFormDirty=false;
+  document.querySelectorAll('#diary-saved,#diary-unsaved').forEach(p=>{p.hidden=true});
+}
+dash.onData(()=>{if(!tmFormDirty&&!document.activeElement?.closest?.('#diary-form'))fillForm()});
+document.querySelectorAll('#diary-form').forEach(f=>{
+  f.addEventListener('input',()=>{tmFormDirty=true});
+  f.addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const fd=new FormData(f);
+    const row={date:window.tmDay,mood:fd.get('mood')?Number(fd.get('mood')):null,
+      line:String(fd.get('line')||'').trim(),hard:String(fd.get('hard')||'').trim(),good:String(fd.get('good')||'').trim(),
+      savedAt:new Date().toISOString()};
+    let ok=true;
+    try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+      await db.doc(`data/users/${await user.id()}/diary/days/${window.tmDay}`).set(row)}catch(e){ok=false}
+    if(ok)tmFormDirty=false;
+    document.querySelectorAll('#diary-saved').forEach(p=>{p.hidden=!ok});
+    document.querySelectorAll('#diary-unsaved').forEach(p=>{p.hidden=ok});
+  });
+});
+
+dash.draw('daySel',sel=>{
+  const l=dash.data('log'),d=dash.data('diary');
+  const days=new Set([localToday(),window.tmDay]);
+  if(l.status==='ok')l.data.forEach(r=>r.date&&days.add(String(r.date).trim()));
+  if(d.status==='ok')(d.data||[]).forEach(r=>r.id&&days.add(r.id));
+  const list=[...days].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort().reverse();
+  sel.replaceChildren(...list.map(x=>new Option((x===localToday()?'오늘 · ':'')+dayLabel(x),x)));
+  sel.value=window.tmDay;
+  sel.onchange=()=>{window.tmDay=sel.value;fillForm();['dayDiet','dayWorkout','dayMind'].forEach(n=>dash.draw(n))};
+});
+
+dash.draw('dayDiet',el=>{
+  const s=dash.data('log');
+  if(s.status==='error'){el.replaceChildren(mk('p','기록을 불러오지 못했습니다.','tm-empty'));return}
+  if(s.status!=='ok'){el.textContent='—';return}
+  const day=window.tmDay,r=logRow(day);
+  const meals=[['아침','breakfast'],['점심','lunch'],['저녁','dinner'],['간식','snack']];
+  if(!r||!meals.some(([,f])=>(r[f]||'').trim())&&num(r.kcal)==null){
+    el.replaceChildren(mk('p','이 날 먹은 기록이 아직 없어요. 먹은 메뉴를 Claude에게 알려주면 여기에 기록돼요.','tm-empty'));return}
+  const dl=mk('dl',null,'tm-dl');
+  meals.forEach(([lab,f])=>{dl.append(mk('dt',lab));dl.append(markLog(mk('dd',(r[f]||'').trim()||'—'),f,day))});
+  const k=kind(r),tgt=KCAL[k],kc=num(r.kcal),pr=num(r.protein_g);
+  const items=[
+    {label:'칼로리',text:kc==null?'기록 없음':`${kc.toLocaleString()} / ${tgt.toLocaleString()} kcal`,frac:kc==null?0:kc/(tgt*1.25),target:0.8,
+     color:kc==null?'var(--cds-chart-muted)':(kc>=FLOOR&&kc<=tgt*1.05)?'var(--color-ok)':'var(--color-warn)'},
+    {label:'단백질',text:pr==null?'기록 없음':`${pr} / 170 g`,frac:pr==null?0:pr/170,
+     color:pr==null?'var(--cds-chart-muted)':pr>=PROT?'var(--color-ok)':'var(--color-warn)'}];
+  const b=mk('div',null,'tm-bars');bars(b,items);
+  el.replaceChildren(dl,b);
+});
+
+dash.draw('dayWorkout',el=>{
+  const s=dash.data('log');
+  if(s.status==='error'){el.replaceChildren(mk('p','기록을 불러오지 못했습니다.','tm-empty'));return}
+  if(s.status!=='ok'){el.textContent='—';return}
+  const day=window.tmDay,r=logRow(day),w=r?(r.workout||'').replace(/\s/g,''):'';
+  const note=r?(r.exercise_note||'').trim():'';
+  if(!w){el.replaceChildren(mk('p','이 날 운동 기록이 아직 없어요. 한 운동을 Claude에게 알려주면 여기에 기록돼요.','tm-empty'));return}
+  const out=[];
+  const key=Object.keys(ROUTINE).find(k=>w.includes(k));
+  if(w.includes('휴식')){out.push(markLog(mk('span','휴식일','tm-tag'),'workout',day),mk('p','걷기 8,000–10,000보를 목표로 해요.','tm-empty'))}
+  else if(key){const [title,list]=ROUTINE[key];
+    out.push(markLog(mk('span',title,'tm-tag'),'workout',day));
+    const ul=mk('ul',null,'tm-ex');list.forEach(([n,sets])=>{const li=mk('li');li.append(mk('b',n),mk('span',sets));ul.append(li)});
+    out.push(ul);
+    if(key!=='테니스')out.push(mk('p','종목은 루틴 기준이에요. 실제로 바꾼 무게나 종목은 아래 메모에 적혀요.','tm-empty'))}
+  else out.push(markLog(mk('span',w,'tm-tag'),'workout',day));
+  if(note){const q=mk('div',null,'tm-quote');q.append(markLog(mk('p',note),'exercise_note',day),mk('small','운동 메모'));out.push(q)}
+  el.replaceChildren(...out);
+});
+
+dash.draw('dayMind',el=>{
+  const s=dash.data('log');
+  if(s.status!=='ok'&&s.status!=='error'){el.textContent='—';return}
+  const day=window.tmDay,r=s.status==='ok'?logRow(day):null,dy=diaryRow(day);
+  const out=[];
+  const fp=r?num(r.fatigue_physical):null,fa=r?num(r.fatigue_attention):null,fl=r?num(r.fatigue_alarm):null;
+  if(fp==null&&fa==null&&fl==null){out.push(mk('p','이 날 피로도 기록이 아직 없어요. 아침에 세 가지 점수를 Claude에게 알려주세요.','tm-empty'))}
+  else{const it=(label,v)=>({label,text:v==null?'기록 없음':`${v} / 5`,frac:v==null?0:v/5,color:fatColor(v),target:3/5});
+    const b=mk('div',null,'tm-bars');bars(b,[it('육체적',fp),it('주의력',fa),it('경보',fl)]);out.push(b);
+    const [t,c]=STAT[window.tmFatigue(fp,fa,fl)];out.push(mk('p',t,'tm-status '+c))}
+  const sl=r?num(r.sleep_h):null;
+  if(sl!=null)out.push(markLog(mk('p',`수면 ${sl}시간`,'tm-sub'),'sleep_h',day));
+  if(dy&&(dy.line||dy.hard||dy.good||dy.mood)){
+    const q=mk('div',null,'tm-quote');
+    const mark=(e,f)=>{e.dataset.source='diary';e.dataset.field=f;e.dataset.where='id='+day;return e};
+    if(dy.mood)q.append(mark(mk('p','기분: '+(MOOD[dy.mood]||dy.mood)),'mood'));
+    if(dy.line)q.append(mark(mk('p',dy.line),'line'));
+    if(dy.hard)q.append(mark(mk('p','무거웠던 것: '+dy.hard),'hard'));
+    if(dy.good)q.append(mark(mk('p','잘한 것: '+dy.good),'good'));
+    q.append(mk('small','저장된 마음 일기'));out.push(q)}
+  el.replaceChildren(...out);
 });
 </script>

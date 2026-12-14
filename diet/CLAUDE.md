@@ -20,6 +20,8 @@
 ## 기록
 
 - 하루 기록은 `daily-log.csv`에 한 줄씩 추가합니다. `workout` 칸은 `상체A`·`하체A`·`상체B`·`하체B`·`테니스`·`휴식` 중 하나로 적습니다.
+- 사용자가 먹은 것을 알려주면 `breakfast`·`lunch`·`dinner`·`snack` 칸에 메뉴를, `kcal`·`protein_g`에 하루 합계를 적습니다. 실제로 한 운동(무게, 바꾼 종목)은 `exercise_note`에 적습니다. 계획만 있고 먹거나 하지 않은 것은 적지 않습니다.
+- 마음 일기는 사용자가 대시보드의 '오늘의 마음 일기'에서 직접 저장합니다 (`data/users/<id>/diary/days/<날짜>`). 하루를 마무리할 때 일기를 아직 안 썼으면 짧게 쓰도록 권합니다.
 - 주간 상태 카드는 `python3 diet/tools/weekly_card.py --week N`으로 만들고, Playwright로 같은 이름의 PNG도 만들어 `progress/`에 저장합니다.
 - 대시보드(아티팩트 slug `6be630c3-4824-4285-a92a-b966c1b9fe2c`)는 `daily-log.csv`를 첨부 파일로 읽습니다. 기록을 바꾸면 CSV를 `upload_asset`으로 다시 올리고 `datasets/log`의 `source.url`과 `updated`를 고칩니다. 페이지 원본은 `dashboard/index.html`입니다.
 - 새 결과 파일은 이 디렉토리에 만들고 `README.md` 목록에 추가합니다.

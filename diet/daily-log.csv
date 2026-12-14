@@ -1,2 +1,2 @@
-date,weight_kg,kcal,protein_g,day_type,workout,fatigue_physical,fatigue_attention,fatigue_alarm,sleep_h,notes
-2026-12-14,87.0,,,,,,,,,시작
+date,weight_kg,kcal,protein_g,day_type,workout,breakfast,lunch,dinner,snack,exercise_note,fatigue_physical,fatigue_attention,fatigue_alarm,sleep_h,notes
+2026-12-14,87.0,,,,,,,,,,,,,,시작
